@@ -27,8 +27,8 @@ When running Antigravity's native `/swarm` inside **T3 Code** (via `antigravity-
      "open": true
    }
    ```
-   - The pane auto-refreshes every 1.5s directly from `<brainDir>/.system_generated/logs/transcript_full.jsonl` and `<brainDir>` artifacts/screenshots.
-   - Calling `swarm(action: "status")` periodically keeps worker states (`working` / `waiting` / `stopped` / `killed`) fresh in the pane.
+   - The pane serves the authentic `swarm_board` UI (Overview + Narrator + Board + Channels + Members + Graph/Hive + Replay + GIF Export + Raw) and auto-refreshes every 1.5s directly from `<brainDir>/.system_generated/swarm/` (`members.json`, `board.jsonl`, `plan.json`, `view.json`, `view.html`) and member transcripts.
+   - Opening the pane before adding the first worker is safe: it shows the empty state and snaps into the live swarm as soon as `members.json` appears.
    - If the user explicitly asks for no panel, skip steps 2–3.
    - If `preview_open` is unavailable/unsupported in the current client, log the `http://127.0.0.1:<port>/` URL once and continue without blocking the swarm.
 4. **Stop on swarm completion** (when killing the final workers and closing out the swarm):
